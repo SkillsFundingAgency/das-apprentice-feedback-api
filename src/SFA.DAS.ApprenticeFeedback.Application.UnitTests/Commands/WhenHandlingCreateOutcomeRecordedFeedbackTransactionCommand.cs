@@ -58,7 +58,7 @@ namespace SFA.DAS.ApprenticeFeedback.Application.UnitTests.Commands
             var response = await sut.Handle(Command(), CancellationToken.None);
 
             response.NotFound.Should().BeTrue();
-            _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>()), Times.Never);
+            _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>()), Times.Never);
         }
 
         [Test]
@@ -71,7 +71,7 @@ namespace SFA.DAS.ApprenticeFeedback.Application.UnitTests.Commands
             var response = await sut.Handle(Command(), CancellationToken.None);
 
             response.NotFound.Should().BeFalse();
-            _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>()), Times.Never);
+            _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>()), Times.Never);
         }
 
         [Test]
@@ -84,7 +84,7 @@ namespace SFA.DAS.ApprenticeFeedback.Application.UnitTests.Commands
             var response = await sut.Handle(Command(), CancellationToken.None);
 
             response.NotFound.Should().BeFalse();
-            _transactionContext.Verify(x => x.AddFeedbackTransaction(_targetId, TemplateName, _now), Times.Once);
+            _transactionContext.Verify(x => x.AddFeedbackTransaction(_targetId, TemplateName, _now, _now), Times.Once);
         }
 
         [Test]

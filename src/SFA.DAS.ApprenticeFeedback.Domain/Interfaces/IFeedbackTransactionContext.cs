@@ -24,13 +24,14 @@ namespace SFA.DAS.ApprenticeFeedback.Domain.Interfaces
         public async Task<bool> HasUnsentTransaction(Guid apprenticeFeedbackTargetId, string templateName)
             => await Entities.AnyAsync(t => t.ApprenticeFeedbackTargetId == apprenticeFeedbackTargetId && t.TemplateName == templateName && t.SentDate == null);
 
-        public async Task AddFeedbackTransaction(Guid apprenticeFeedbackTargetId, string templateName, DateTime createdOn)
+        public async Task AddFeedbackTransaction(Guid apprenticeFeedbackTargetId, string templateName, DateTime createdOn, DateTime? sendAfter)
         {
             Entities.Add(new FeedbackTransaction
             {
                 ApprenticeFeedbackTargetId = apprenticeFeedbackTargetId,
                 TemplateName = templateName,
-                CreatedOn = createdOn
+                CreatedOn = createdOn,
+                SendAfter = sendAfter
             });
 
             await SaveChangesAsync();

@@ -55,7 +55,8 @@ namespace SFA.DAS.ApprenticeFeedback.Application.Commands.CreateOutcomeRecordedF
                 var hasUnsentTransaction = await _feedbackTransactionContext.HasUnsentTransaction(apprenticeFeedbackTarget.Id, templateName);
                 if (!hasUnsentTransaction)
                 {
-                    await _feedbackTransactionContext.AddFeedbackTransaction(apprenticeFeedbackTarget.Id, templateName, _dateTimeHelper.Now);
+                    var currentDateTime = _dateTimeHelper.Now;
+                    await _feedbackTransactionContext.AddFeedbackTransaction(apprenticeFeedbackTarget.Id, templateName, currentDateTime, currentDateTime);
                     _logger.LogDebug("Created feedback transaction for ApprenticeshipId: {ApprenticeshipId}, TemplateName: {TemplateName}", request.ApprenticeshipId, templateName);
                 }
                 else
