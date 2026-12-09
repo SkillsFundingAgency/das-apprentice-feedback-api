@@ -17,6 +17,14 @@ SET NOCOUNT ON;
     DECLARE @CurrentUtcDate DATETIME = COALESCE(@specifiedUtcDate, GETUTCDATE())
 
     BEGIN TRY;
+        CREATE TABLE #OldApprenticeships
+        (
+            Id uniqueidentifier NOT NULL PRIMARY KEY
+        );
+
+        INSERT INTO #OldApprenticeships (Id)
+        SELECT Id
+        FROM dbo.IdentifyOldApprenticeships(@CurrentUtcDate);
 
         -- Add the Feedback Email requests
         INSERT INTO dbo.FeedbackTransaction (ApprenticeFeedbackTargetId, CreatedOn)
@@ -78,9 +86,9 @@ SET NOCOUNT ON;
             -- that are not for apprenticeships which are no longer relevant
             AND NOT EXISTS
             (
-               SELECT NULL
-               FROM [dbo].[IdentifyOldApprenticeships](@CurrentUtcDate) oa
-               WHERE oa.Id = aft1.[Id]
+                SELECT 1
+                FROM #OldApprenticeships AS oa
+                WHERE oa.Id = aft1.Id
             )
         ) aft
         CROSS JOIN [dbo].[EngagementEmails] ep1 
@@ -100,7 +108,7 @@ SET NOCOUNT ON;
         
         -- remove existing Engagement Email transactions that are for apprenticeships which are no longer relevant
         DELETE fbt FROM [dbo].[FeedbackTransaction] fbt
-        INNER JOIN [dbo].[IdentifyOldApprenticeships](@CurrentUtcDate) oa on oa.[Id] = fbt.[ApprenticeFeedbackTargetId]
+        INNER JOIN #OldApprenticeships AS oa ON oa.Id = fbt.ApprenticeFeedbackTargetId
         WHERE 1=1
             AND fbt.[SendAfter] >= @CurrentUtcDate
             AND fbt.[SentDate] IS NULL
