@@ -77,12 +77,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.Controllers
         {
             try
             {
-                var result = await _mediator.Send(command);
-                if (result.NotFound)
-                {
-                    return NotFound();
-                }
-
+                await _mediator.Send(command);
                 return NoContent();
             }
             catch (Exception e)

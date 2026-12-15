@@ -50,40 +50,37 @@ namespace SFA.DAS.ApprenticeFeedback.Application.UnitTests.Commands
             new CreateOutcomeRecordedFeedbackTransactionCommand { ApprenticeshipId = ApprenticeshipId };
 
         [Test]
-        public async Task And_TargetNotFound_Then_ReturnsNotFound()
+        public async Task And_TargetNotFound_Then_DoesNotCreateTransaction()
         {
             var sut = CreateValidSut();
             _targetContext.Setup(x => x.FindByApprenticeshipId(ApprenticeshipId)).ReturnsAsync((ApprenticeFeedbackTarget)null);
 
-            var response = await sut.Handle(Command(), CancellationToken.None);
+            await sut.Handle(Command(), CancellationToken.None);
 
-            response.NotFound.Should().BeTrue();
             _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>()), Times.Never);
         }
 
         [Test]
-        public async Task And_UnsentTransactionExists_Then_DoesNotInsert()
+        public async Task And_TransactionExists_Then_DoesNotCreateTransaction()
         {
             var sut = CreateValidSut();
             _targetContext.Setup(x => x.FindByApprenticeshipId(ApprenticeshipId)).ReturnsAsync(new ApprenticeFeedbackTarget { Id = _targetId });
-            _transactionContext.Setup(x => x.HasUnsentTransaction(_targetId, TemplateName)).ReturnsAsync(true);
+            _transactionContext.Setup(x => x.HasTransaction(_targetId, TemplateName)).ReturnsAsync(true);
 
-            var response = await sut.Handle(Command(), CancellationToken.None);
+            await sut.Handle(Command(), CancellationToken.None);
 
-            response.NotFound.Should().BeFalse();
             _transactionContext.Verify(x => x.AddFeedbackTransaction(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>()), Times.Never);
         }
 
         [Test]
-        public async Task And_NoUnsentTransaction_Then_InsertsFeedbackTransactionWithConfiguredTemplate()
+        public async Task And_NoExistingTransaction_Then_CreateTransactionWithConfiguredTemplate()
         {
             var sut = CreateValidSut();
             _targetContext.Setup(x => x.FindByApprenticeshipId(ApprenticeshipId)).ReturnsAsync(new ApprenticeFeedbackTarget { Id = _targetId });
-            _transactionContext.Setup(x => x.HasUnsentTransaction(_targetId, TemplateName)).ReturnsAsync(false);
+            _transactionContext.Setup(x => x.HasTransaction(_targetId, TemplateName)).ReturnsAsync(false);
 
-            var response = await sut.Handle(Command(), CancellationToken.None);
+            await sut.Handle(Command(), CancellationToken.None);
 
-            response.NotFound.Should().BeFalse();
             _transactionContext.Verify(x => x.AddFeedbackTransaction(_targetId, TemplateName, _now, _now), Times.Once);
         }
 
@@ -100,15 +97,29 @@ namespace SFA.DAS.ApprenticeFeedback.Application.UnitTests.Commands
 
         [TestCase(null)]
         [TestCase("")]
-        public void And_OutcomeTemplateNameMissing_Then_Throws(string name)
+        public async Task And_OutcomeTemplateNameMissing_Then_Throws(string name)
         {
-            var sut = CreateSut(name, new NotificationTemplate { TemplateName = TemplateName, TemplateId = Guid.NewGuid() });
+            // Arrange
+            var _sut = CreateSut(name, new NotificationTemplate
+            {
+                TemplateName = TemplateName,
+                TemplateId = Guid.NewGuid()
+            });
 
-            Func<Task> act = () => sut.Handle(Command(), CancellationToken.None);
+            _targetContext
+                .Setup(x => x.FindByApprenticeshipId(ApprenticeshipId))
+                .ReturnsAsync(new ApprenticeFeedbackTarget { Id = _targetId });
 
-            act.Should().ThrowAsync<InvalidOperationException>().GetAwaiter().GetResult();
-            _targetContext.Verify(x => x.FindByApprenticeshipId(It.IsAny<long>()), Times.Never);
+            // Act
+            Func<Task> act = () => _sut.Handle(Command(), CancellationToken.None);
+
+            // Assert
+            await act.Should().ThrowAsync<InvalidOperationException>()
+                .WithMessage("ApprenticeshipOutcomeTemplateName is not configured");
+
+            _targetContext.Verify(
+                x => x.FindByApprenticeshipId(ApprenticeshipId),
+                Times.Once);
         }
-
     }
 }

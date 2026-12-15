@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace SFA.DAS.ApprenticeFeedback.Application.Commands.CreateOutcomeRecordedFeedbackTransaction
 {
-    public class CreateOutcomeRecordedFeedbackTransactionCommandHandler : IRequestHandler<CreateOutcomeRecordedFeedbackTransactionCommand, CreateOutcomeRecordedFeedbackTransactionResponse>
+    public class CreateOutcomeRecordedFeedbackTransactionCommandHandler : IRequestHandler<CreateOutcomeRecordedFeedbackTransactionCommand>
     {
         private readonly IApprenticeFeedbackTargetContext _apprenticeFeedbackTargetContext;
         private readonly IFeedbackTransactionContext _feedbackTransactionContext;
@@ -31,13 +31,20 @@ namespace SFA.DAS.ApprenticeFeedback.Application.Commands.CreateOutcomeRecordedF
             _logger = logger;
         }
 
-        public async Task<CreateOutcomeRecordedFeedbackTransactionResponse> Handle(CreateOutcomeRecordedFeedbackTransactionCommand request, CancellationToken cancellationToken)
+        public async Task Handle(CreateOutcomeRecordedFeedbackTransactionCommand request, CancellationToken cancellationToken)
         {
 
             _logger.LogInformation("Creating outcome recorded feedback transaction for ApprenticeshipId: {ApprenticeshipId}", request.ApprenticeshipId);
 
             try
             {
+                var apprenticeFeedbackTarget = await _apprenticeFeedbackTargetContext.FindByApprenticeshipId(request.ApprenticeshipId);
+                if (apprenticeFeedbackTarget == null)
+                {
+                    _logger.LogInformation("Apprentice feedback target not found for ApprenticeshipId: {ApprenticeshipId}", request.ApprenticeshipId);
+                    return;
+                }
+
                 var templateName = _appSettings.ApprenticeshipOutcomeTemplateName;
                 if (string.IsNullOrWhiteSpace(templateName))
                 {
@@ -45,15 +52,8 @@ namespace SFA.DAS.ApprenticeFeedback.Application.Commands.CreateOutcomeRecordedF
                     throw new InvalidOperationException("ApprenticeshipOutcomeTemplateName is not configured");
                 }
 
-                var apprenticeFeedbackTarget = await _apprenticeFeedbackTargetContext.FindByApprenticeshipId(request.ApprenticeshipId);
-                if (apprenticeFeedbackTarget == null)
-                {
-                    _logger.LogWarning("Apprentice feedback target not found for ApprenticeshipId: {ApprenticeshipId}", request.ApprenticeshipId);
-                    return new CreateOutcomeRecordedFeedbackTransactionResponse { NotFound = true };
-                }
-
-                var hasUnsentTransaction = await _feedbackTransactionContext.HasUnsentTransaction(apprenticeFeedbackTarget.Id, templateName);
-                if (!hasUnsentTransaction)
+                var hasTransaction = await _feedbackTransactionContext.HasTransaction(apprenticeFeedbackTarget.Id, templateName);
+                if (!hasTransaction)
                 {
                     var currentDateTime = _dateTimeHelper.Now;
                     await _feedbackTransactionContext.AddFeedbackTransaction(apprenticeFeedbackTarget.Id, templateName, currentDateTime, currentDateTime);
@@ -61,10 +61,8 @@ namespace SFA.DAS.ApprenticeFeedback.Application.Commands.CreateOutcomeRecordedF
                 }
                 else
                 {
-                    _logger.LogDebug("Skipped feedback transaction creation as unsent transaction already exists for ApprenticeshipId: {ApprenticeshipId}, TemplateName: {TemplateName}", request.ApprenticeshipId, templateName);
+                    _logger.LogDebug("Skipped feedback transaction creation as transaction already exists for ApprenticeshipId: {ApprenticeshipId}, TemplateName: {TemplateName}", request.ApprenticeshipId, templateName);
                 }
-
-                return new CreateOutcomeRecordedFeedbackTransactionResponse();
             }
             catch (Exception ex)
             {
