@@ -11,11 +11,13 @@ CREATE TABLE #EngagementEmails
 [TemplateName] varchar(100) not null
 );
 
+DECLARE @AppPreEPACertificateTemplateName varchar(100) = 'AppPreEPACertificate';
+
 INSERT INTO #EngagementEmails
 VALUES 
 (1, 'startshort', 0, 24, 'AppStart'),
 (2, 'startshort', 1, 6, 'AppPreEPA'),
-(3, 'startshort', null, 3, 'AppPreEPACertificate'),
+(3, 'startshort', null, 3, @AppPreEPACertificateTemplateName),
 (4, 'startshort', 3, null, 'AppMonthThree'),
 (5, 'startshort', 6, null, 'AppMonthSix'),
 (6, 'startshort', 9, null, 'AppMonthNine'),
@@ -25,7 +27,7 @@ VALUES
 
 (11, 'startlong', 0, 78, 'AppStart'),
 (12, 'startlong', 1, 6, 'AppPreEPA'),
-(13, 'startlong', null, 3, 'AppPreEPACertificate'),
+(13, 'startlong', null, 3, @AppPreEPACertificateTemplateName),
 (14, 'startlong', 3, null, 'AppMonthThree'),
 (15, 'startlong', 6, null, 'AppMonthSix'),
 (16, 'startlong', 9, null, 'AppMonthNine'),
@@ -38,7 +40,7 @@ VALUES
 
 (31, 'activeshort', 0, 24, 'AppWelcome'),
 (32, 'activeshort', 1, 6, 'AppPreEPA'),
-(33, 'activeshort', null, 3, 'AppPreEPACertificate'),
+(33, 'activeshort', null, 3, @AppPreEPACertificateTemplateName),
 (34, 'activeshort', 3, null, 'AppMonthThree'),
 (35, 'activeshort', 6, null, 'AppMonthSix'),
 (36, 'activeshort', 9, null, 'AppMonthNine'),
@@ -48,7 +50,7 @@ VALUES
 
 (41, 'activelong', 0, 78, 'AppWelcome'),
 (42, 'activelong', 1, 6, 'AppPreEPA'),
-(43, 'activelong', null, 3, 'AppPreEPACertificate'),
+(43, 'activelong', null, 3, @AppPreEPACertificateTemplateName),
 (44, 'activelong', 3, null, 'AppMonthThree'),
 (45, 'activelong', 6, null, 'AppMonthSix'),
 (46, 'activelong', 9, null, 'AppMonthNine'),
