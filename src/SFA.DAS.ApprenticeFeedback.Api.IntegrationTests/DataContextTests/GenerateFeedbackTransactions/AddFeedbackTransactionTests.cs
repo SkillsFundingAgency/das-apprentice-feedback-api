@@ -69,12 +69,14 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3, null)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6, null)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6, null);
 
             var apprenticeshipTwo = new FeedbackTransactionTestData(currentDate, currentDate.AddMonths(1), 9, Guid.NewGuid(), 1002)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3, null)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6, null)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine",0 , 9, null);
 
@@ -82,6 +84,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0, null)
                         .WithExpectedTemplateSendAfterCurrentDate("AppMonthThree", 0, null)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6, null)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6, null)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9, null);
 
@@ -308,6 +311,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                 .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0)
                 .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3)
                 .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
+                .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3)
                 .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6);
 
 
@@ -409,7 +413,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                     new FeedbackTransactionTestData(new DateTime(2000, 01, 01), new DateTime(2000, 02, 01), 3, Guid.NewGuid(), 1001)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3)
-                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 3))
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 3)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForThreeMonths");
                 
                 yield return new TestCaseData(
@@ -417,6 +422,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6))
                     .SetArgDisplayNames("OneMonthFuture", "RunForSixMonths");
 
@@ -427,7 +433,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -438,7 +445,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthEighteen", 0, 18))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthEighteen", 0, 18)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForEigheenMonths");
                     
                 yield return new TestCaseData(
@@ -449,7 +457,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthEighteen", 0, 18))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthEighteen", 0, 18)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForTwentyFourMonths");
                     
                 yield return new TestCaseData(
@@ -461,7 +470,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 12)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 24)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 36))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 36)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForThirtySixMonths");
 
                 yield return new TestCaseData(
@@ -474,7 +484,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 12)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 24)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 36)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 48))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 48)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForFortyEightMonths");
                     
                 yield return new TestCaseData(
@@ -488,7 +499,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 24)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 36)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 48)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 60))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 60)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForSixtyMonths");
 
                 yield return new TestCaseData(
@@ -503,7 +515,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 36)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 48)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 60)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 72))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppAnnual", 0, 72)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthFuture", "RunForSeventyTwoMonths");
                     
                 yield return new TestCaseData(
@@ -513,7 +526,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("OneMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -523,7 +537,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("TwoMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -533,7 +548,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("ThreeMonthsPast", "RunForTwelveMonths");
                     
                 yield return new TestCaseData(
@@ -542,7 +558,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("FourMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -551,7 +568,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("FiveMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -560,7 +578,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("SixMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -568,7 +587,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("SevenMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -576,7 +596,8 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("EightMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
@@ -584,28 +605,32 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3))
                     .SetArgDisplayNames("NineMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
                     new FeedbackTransactionTestData(new DateTime(2000, 01, 01), new DateTime(1999, 03, 01), 12, Guid.NewGuid(), 1001)
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterCurrentDate("AppPreEPACertificate", 0))
                     .SetArgDisplayNames("TenMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
                     new FeedbackTransactionTestData(new DateTime(2000, 01, 01), new DateTime(1999, 02, 01), 12, Guid.NewGuid(), 1001)
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
-                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12))
+                        .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthTwelve", 0, 12)
+                        .WithExpectedTemplateSendAfterCurrentDate("AppPreEPACertificate", 0))
                     .SetArgDisplayNames("ElevenMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(
                     new FeedbackTransactionTestData(new DateTime(2000, 01, 01), new DateTime(1999, 01, 01), 12, Guid.NewGuid(), 1001)
                         .WithExpectedTemplateSendAfterCurrentDate("AppWelcome", 0)
                         .WithExpectedTemplateSendAfterCurrentDate("AppPreEpa", 0)
-                        .WithExpectedTemplateSendAfterCurrentDate("AppMonthTwelve", 0))
+                        .WithExpectedTemplateSendAfterCurrentDate("AppMonthTwelve", 0)
+                        .WithExpectedTemplateSendAfterCurrentDate("AppPreEPACertificate", 0))
                     .SetArgDisplayNames("TwelveMonthsPast", "RunForTwelveMonths");
 
                 yield return new TestCaseData(

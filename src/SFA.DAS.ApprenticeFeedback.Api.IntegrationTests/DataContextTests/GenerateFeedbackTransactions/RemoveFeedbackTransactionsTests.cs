@@ -72,6 +72,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9);
 
@@ -86,7 +87,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                 await results.VerifyNotExistingTemplates(apprenticeshipOne);
                 await results.VerifyExpectedTemplates(apprenticeshipTwo);
 
-                results.VerifyCount(5);
+                results.VerifyCount(6);
                 await results.VerifyFeedbackTransactionRowCount(apprenticeshipOne.ApprenticeFeedbackTargetId, 0);
                 await results.VerifyFeedbackTransactionRowCount(apprenticeshipTwo.ApprenticeFeedbackTargetId, apprenticeshipTwo.ExpectedTemplates.Count);
             }
@@ -166,6 +167,7 @@ namespace SFA.DAS.ApprenticeFeedback.Api.IntegrationTests.DataContextTests.Gener
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppStart", 0, 0)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthThree", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEpa", 0, 6)
+                        .WithExpectedTemplateSendAfterMonthsBeforeEnd("AppPreEPACertificate", 0, 3)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthSix", 0, 6)
                         .WithExpectedTemplateSendAfterMonthsAfterStart("AppMonthNine", 0, 9);
 
